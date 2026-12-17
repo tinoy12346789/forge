@@ -4,7 +4,7 @@ A native macOS code editor and programming language, built from scratch in Swift
 
 Forge is a small, statically typed language with type inference, structs, enums, generics, closures and pattern matching. Programs are compiled to ARM64 machine code at run time by a hand-written JIT (no LLVM, no generated C or Swift), edited in a hand-written text editor, and can be changed while they run.
 
-> **Status:** the code builds and passes its own self-test, but the GUI app has not yet been double-click launched on a real desktop. See [AUDIT.md](AUDIT.md) for exactly what was and was not verified.
+> **Status:** the code builds and passes its own self-test, and the GUI app has been double-click launched on macOS 26.6.2 (M5). See [AUDIT.md](AUDIT.md) for exactly what was and was not verified.
 
 ## What is in it
 
@@ -86,7 +86,7 @@ Environment variables: `FORGE_FUZZ_COUNT`, `FORGE_FUZZ_SEED` (fuzzer), `FORGE_SM
 
 ## Known limits
 
-- The GUI has been tested in a real `NSWindow` inside the test process, but not launched by double-clicking the app.
+- The GUI has been tested both in a real `NSWindow` inside the test process and by double-clicking the app from Finder on macOS 26.6.2 (M5).
 - Metal tests need a Mac with a GPU. GPU floats are 32-bit, CPU floats 64-bit, so images match to a tolerance rather than bit for bit.
 - Pausing a running program from the editor over the worker pipe is not built; a watchdog stops runaway programs.
 
